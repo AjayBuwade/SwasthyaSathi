@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="theme-color" content="#0A1628"/>
+<title>SwasthyaSaathi — AI Health Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- ══════════════════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════════════════ -->
+<div class="login-bg screen active" id="screen-login">
+  <div class="login-logo">
+    <div class="login-icon">🩺</div>
+    <div class="login-title">SwasthyaSaathi</div>
+    <div class="login-sub">स्वास्थ्य साथी — AI Health Companion</div>
+  </div>
+
+  <div style="width:100%;max-width:340px;">
+    <div class="section-label" style="text-align:center;margin-bottom:12px;">अपनी भाषा चुनें — Choose Language</div>
+    <div class="lang-grid" id="lang-grid">
+      <div class="lang-btn selected" data-lang="hi" onclick="selectLang(this,'hi')">
+        <div class="lang-name">हिंदी</div><div class="lang-native">Hindi</div>
+      </div>
+      <div class="lang-btn" data-lang="mr" onclick="selectLang(this,'mr')">
+        <div class="lang-name">मराठी</div><div class="lang-native">Marathi</div>
+      </div>
+      <div class="lang-btn" data-lang="ta" onclick="selectLang(this,'ta')">
+        <div class="lang-name">தமிழ்</div><div class="lang-native">Tamil</div>
+      </div>
+      <div class="lang-btn" data-lang="bn" onclick="selectLang(this,'bn')">
+        <div class="lang-name">বাংলা</div><div class="lang-native">Bengali</div>
+      </div>
+      <div class="lang-btn" data-lang="te" onclick="selectLang(this,'te')">
+        <div class="lang-name">తెలుగు</div><div class="lang-native">Telugu</div>
+      </div>
+      <div class="lang-btn" data-lang="en" onclick="selectLang(this,'en')">
+        <div class="lang-name">English</div><div class="lang-native">अंग्रेज़ी</div>
+      </div>
+    </div>
+
+    <div class="section-label" style="text-align:center;margin-bottom:6px;">PIN दर्ज करें — Enter PIN</div>
+    <div class="pin-row" id="pin-display">
+      <div class="pin-dot" id="p0">●</div>
+      <div class="pin-dot" id="p1">●</div>
+      <div class="pin-dot" id="p2">●</div>
+      <div class="pin-dot" id="p3">●</div>
+    </div>
+    <div style="text-align:center;font-size:11px;color:var(--text-3);margin-bottom:16px;">Demo PIN: 1234</div>
+
+    <div class="numpad">
+      <button class="num-btn" onclick="enterPin('1')">1</button>
+      <button class="num-btn" onclick="enterPin('2')">2</button>
+      <button class="num-btn" onclick="enterPin('3')">3</button>
+      <button class="num-btn" onclick="enterPin('4')">4</button>
+      <button class="num-btn" onclick="enterPin('5')">5</button>
+      <button class="num-btn" onclick="enterPin('6')">6</button>
+      <button class="num-btn" onclick="enterPin('7')">7</button>
+      <button class="num-btn" onclick="enterPin('8')">8</button>
+      <button class="num-btn" onclick="enterPin('9')">9</button>
+      <button class="num-btn" onclick="enterPin('clear')" style="color:var(--text-3)">✕</button>
+      <button class="num-btn" onclick="enterPin('0')">0</button>
+      <button class="num-btn del" onclick="enterPin('del')">⌫</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     DASHBOARD SCREEN
+══════════════════════════════════════════ -->
+<div class="screen" id="screen-dashboard">
+  <div class="topbar">
+    <div class="topbar-logo">
+      <div class="logo-icon">🩺</div>
+      <div>
+        <div class="logo-text">SwasthyaSaathi</div>
+        <div class="logo-sub">ASHA WORKER PORTAL</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="sync-dot" id="sync-dot" title="Offline"></div>
+      <div class="notif-btn" onclick="showScreen('alerts')">🔔<div class="notif-badge"></div></div>
+    </div>
+  </div>
+
+  <div class="scroll-area">
+    <!-- Hero -->
+    <div class="hero-strip">
+      <div class="hero-name">नमस्ते, ASHA Worker</div>
+      <div class="hero-title">Sunita Bai</div>
+      <div class="hero-subtitle">📍 Rampur Village, Guna District, MP</div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num" style="color:var(--teal)">12</div><div class="hstat-lbl">Patients Today</div></div>
+        <div class="hstat"><div class="hstat-num" style="color:var(--amber)">3</div><div class="hstat-lbl">Follow-ups</div></div>
+        <div class="hstat"><div class="hstat-num" style="color:var(--red)">2</div><div class="hstat-lbl">High Risk</div></div>
+        <div class="hstat"><div class="hstat-num" style="color:var(--blue)">87</div><div class="hstat-lbl">Total Reg.</div></div>
+      </div>
+    </div>
+
+    <!-- Alerts -->
+    <div class="sec-header">
+      <div class="sec-title">⚠ Alerts</div>
+      <div class="sec-link" onclick="showScreen('alerts')">See all</div>
+    </div>
+    <div class="alert-card emergency">
+      <div class="alert-dot ad-red"></div>
+      <div>
+        <div class="alert-msg">Savitri Devi (Pt. #047) — Preeclampsia danger signs. <strong>Immediate PHC referral needed.</strong></div>
+        <div class="alert-time">8:30 AM today</div>
+      </div>
+    </div>
+    <div class="alert-card warning">
+      <div class="alert-dot ad-amber"></div>
+      <div>
+        <div class="alert-msg">Anita Kumari — ANC 3rd visit due today. 7 months pregnant.</div>
+        <div class="alert-time">Scheduled 10:00 AM</div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="sec-header" style="margin-top:20px;">
+      <div class="sec-title">Quick Actions</div>
+    </div>
+    <div class="qa-grid">
+      <div class="qa-btn primary" onclick="showScreen('vaani')">
+        <span class="qa-icon">🎤</span>
+        <div class="qa-label">VaaniDoc</div>
+        <div class="qa-desc">Voice AI Consultation</div>
+      </div>
+      <div class="qa-btn" onclick="showScreen('naina')">
+        <span class="qa-icon">👁</span>
+        <div class="qa-label">NainaScreen</div>
+        <div class="qa-desc">Anemia Detection</div>
+      </div>
+      <div class="qa-btn" onclick="showScreen('nutrition')">
+        <span class="qa-icon">🥗</span>
+        <div class="qa-label">Nutrition</div>
+        <div class="qa-desc">Child Assessment</div>
+      </div>
+      <div class="qa-btn danger" onclick="showScreen('newpatient')">
+        <span class="qa-icon">👶</span>
+        <div class="qa-label">New Patient</div>
+        <div class="qa-desc">Register & ABHA</div>
+      </div>
+    </div>
+
+    <!-- Recent Patients -->
+    <div class="sec-header">
+      <div class="sec-title">Recent Patients</div>
+      <div class="sec-link" onclick="showScreen('patients')">View all 87</div>
+    </div>
+    <div id="recent-patients"></div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottomnav">
+    <button class="nav-item active" onclick="showScreen('dashboard')">
+      <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+    </button>
+    <button class="nav-item" onclick="showScreen('patients')">
+      <span class="nav-icon">👥</span><span class="nav-label">Patients</span>
+    </button>
+    <div class="nav-center">
+      <div class="nav-center-btn" onclick="showScreen('vaani')">🎤</div>
+    </div>
+    <button class="nav-item" onclick="showScreen('naina')">
+      <span class="nav-icon">📷</span><span class="nav-label">Scan</span>
+    </button>
+    <button class="nav-item" onclick="showScreen('phc')">
+      <span class="nav-icon">📊</span><span class="nav-label">Reports</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════════════════
+     VAANIDOC — VOICE AI SCREEN
+══════════════════════════════════════════ -->
+<div class="screen" id="screen-vaani">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="back-btn" onclick="showScreen('dashboard')">←</div>
+      <div>
+        <div class="page-title">वाणीडॉक</div>
+        <div class="page-subtitle">Voice AI — Savitri Devi • 7M Pregnant</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="font-size:10px;color:var(--text-3)" id="lang-label">हिंदी</div>
+      <div style="width:28px;height:28px;border-radius:8px;background:var(--bg-raised);
+        border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+        cursor:pointer;font-size:14px;" onclick="cycleLanguage()">🌐</div>
+    </div>
+  </div>
+
+  <!-- Wave visualizer -->
+  <div class="wave-viz" id="wave-viz" style="padding:0 20px;display:none;">
+    <div class="wave-bar" id="wb1" style="height:6px;"></div>
+    <div class="wave-bar" id="wb2" style="height:14px;"></div>
+    <div class="wave-bar" id="wb3" style="height:22px;"></div>
+    <div class="wave-bar" id="wb4" style="height:10px;"></div>
+    <div class="wave-bar" id="wb5" style="height:18px;"></div>
+    <div class="wave-bar" id="wb6" style="height:8px;"></div>
+    <div class="wave-bar" id="wb7" style="height:20px;"></div>
+    <div class="wave-bar" id="wb8" style="height:12px;"></div>
+    <div class="wave-bar" id="wb9" style="height:16px;"></div>
+    <div class="wave-bar" id="wb10" style="height:6px;"></div>
+    <div class="wave-bar" id="wb11" style="height:24px;"></div>
+    <div class="wave-bar" id="wb12" style="height:10px;"></div>
+  </div>
+
+  <div class="voice-container">
+    <div class="voice-messages" id="voice-messages">
+      <!-- Welcome message -->
+      <div class="msg-ai">
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">SwasthyaSaathi AI</div>
+        नमस्ते! मैं SwasthyaSaathi हूँ। Savitri Devi के बारे में बात करते हैं।<br>
+        <em style="color:var(--text-2);font-size:12px;">आज उनकी क्या तकलीफ है?</em>
+      </div>
+    </div>
+
+    <div class="voice-input-area">
+      <div class="transcript-box" id="transcript-box">
+        माइक बटन दबाएं और बोलें...
+      </div>
+      <div class="voice-controls">
+        <button class="mic-btn idle" id="mic-btn" onclick="toggleListening()">
+          <span id="mic-icon">🎤</span>
+          <span id="mic-label">बोलने के लिए दबाएं</span>
+        </button>
+        <button class="repeat-btn" id="repeat-btn" onclick="repeatLastMessage()" title="Repeat">🔊</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NAINASCREEN — CAMERA / ANEMIA SCREEN
+══════════════════════════════════════════ -->
+<div class="screen" id="screen-naina">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="back-btn" onclick="showScreen('dashboard')">←</div>
+      <div>
+        <div class="page-title">नैनास्क्रीन</div>
+        <div class="page-subtitle">Anemia Detection — Camera AI</div>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--text-3);background:var(--bg-raised);
+      border:1px solid var(--border);padding:4px 10px;border-radius:20px;">TFLite CNN</div>
+  </div>
+
+  <div class="camera-container">
+    <div id="naina-guide" style="width:100%;text-align:center;margin-bottom:16px;">
+      <div style="font-size:13px;color:var(--text-2);line-height:1.6;">
+        रोगी की आंख की निचली पलक दिखाएं<br>
+        <span style="font-size:11px;color:var(--text-3);">Show the lower inner eyelid (conjunctiva) clearly</span>
+      </div>
+    </div>
+
+    <!-- Camera Frame -->
+    <div class="camera-frame" id="camera-frame">
+      <div class="cam-placeholder" id="cam-placeholder">
+        <div style="font-size:48px;">👁</div>
+        <div style="font-size:13px;font-weight:500;">Camera Scanning Area</div>
+        <div style="font-size:11px;color:var(--text-3);text-align:center;max-width:200px;">
+          Camera will activate when you tap "Start Scan"
+        </div>
+      </div>
+      <video class="cam-video" id="cam-video" autoplay playsinline style="display:none;"></video>
+      <div class="camera-overlay" id="cam-overlay" style="display:none;">
+        <div style="position:relative;width:65%;aspect-ratio:1/1;">
+          <div class="camera-guide">
+            <div class="guide-label">आंख यहाँ रखें</div>
+          </div>
+          <div class="scan-line" id="scan-line"></div>
+        </div>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+      </div>
+    </div>
+
+    <!-- Scan Type Toggle -->
+    <div class="chip-row" id="scan-chips" style="justify-content:center;">
+      <div class="chip active" id="chip-eye" onclick="setScanType('eye',this)">👁 Conjunctiva (Eye)</div>
+      <div class="chip" id="chip-nail" onclick="setScanType('nail',this)">💅 Nail Bed</div>
+      <div class="chip" id="chip-palm" onclick="setScanType('palm',this)">✋ Palm</div>
+    </div>
+
+    <!-- Scan button / result -->
+    <div id="scan-controls" style="width:100%;">
+      <button class="btn btn-primary" id="scan-btn" onclick="startScan()">
+        📷 Start Scan
+      </button>
+    </div>
+
+    <!-- Result Card (hidden until scan) -->
+    <div id="result-card" style="display:none;width:100%;">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PATIENTS LIST SCREEN
+══════════════════════════════════════════ -->
+<div class="screen" id="screen-patients">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="back-btn" onclick="showScreen('dashboard')">←</div>
+      <div>
+        <div class="page-title">Patients</div>
+        <div class="page-subtitle">Rampur Village — 87 registered</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-area">
+    <div class="search-bar">
+      <span style="font-size:16px;">🔍</span>
+      <input type="text" placeholder="नाम या ABHA ID खोजें..." id="patient-search" oninput="filterPatients(this.value)"/>
+    </div>
+    <div class="chip-row">
+      <div class="chip active" onclick="filterRisk('all',this)">All</div>
+      <div class="chip" onclick="filterRisk('emergency',this)">🔴 Emergency</div>
+      <div class="chip" onclick="filterRisk('high',this)">🟠 High Risk</div>
+      <div class="chip" onclick="filterRisk('pregnant',this)">🤱 Pregnant</div>
+      <div class="chip" onclick="filterRisk('children',this)">👶 Under 5</div>
+    </div>
+    <div id="patients-list"></div>
+  </div>
+  <button class="fab" onclick="showScreen('newpatient')">+</button>
+  <nav class="bottomnav">
+    <button class="nav-item" onclick="showScreen('dashboard')"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+    <button class="nav-item active" onclick="showScreen('patients')"><span class="nav-icon">👥</span><span class="nav-label">Patients</span></button>
+    <div class="nav-center"><div class="nav-center-btn" onclick="showScreen('vaani')">🎤</div></div>
+    <button class="nav-item" onclick="showScreen('naina')"><span class="nav-icon">📷</span><span class="nav-label">Scan</span></button>
+    <button class="nav-item" onclick="showScreen('phc')"><span class="nav-icon">📊</span><span class="nav-label">Reports</span></button>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PATIENT PROFILE SCREEN
+══════════════════════════════════════════ -->
+<div class="screen" id="screen-profile">
+  <div id="profile-content"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NUTRITION SCREEN
+══════════════════════════════════════════ -->
+<div class="screen" id="screen-nutrition">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="back-btn" onclick="showScreen('dashboard')">←</div>
+      <div>
+        <div class="page-title">पोषण जांच</div>
+        <div class="page-subtitle">Child Nutrition Assessment (WHO)</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-area">
+    <div class="card">
+      <div class="section-label">Child Information</div>
+      <div class="field-row">
+        <div class="field-label">Child's Name</div>
+        <input class="field-input" placeholder="नाम लिखें" id="n-name"/>
+      </div>
+      <div class="field-row-split">
+        <div class="field-row">
+          <div class="field-label">Age (months)</div>
+          <input class="field-input" type="number" placeholder="24" id="n-age" oninput="calcNutrition()"/>
+        </div>
+        <div class="field-row">
+          <div class="field-label">Gender</div>
+          <div class="radio-row">
+            <div class="radio-opt sel" id="ng-m" onclick="setGender('M')">Boy</div>
+            <div class="radio-opt" id="ng-f" onclick="setGender('F')">Girl</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px;">
+      <div class="section-label">Measurements</div>
+      <div class="field-row-split">
+        <div class="field-row">
+          <div class="field-label">Weight (kg)</div>
+          <input class="field-input" type="number" placeholder="9.5" step="0.1" id="n-weight" oninput="calcNutrition()"/>
+        </div>
+        <div class="field-row">
+          <div class="field-label">Height (cm)</div>
+          <input class="field-input" type="number" placeholder="82" step="0.5" id="n-height" oninput="calcNutrition()"/>
+        </div>
+      </div>
+      <div class="field-row-split">
+        <div class="field-row">
+          <div class="field-label">MUAC (cm)</div>
+          <input class="field-input" type="number" placeholder="12.5" step="0.1" id="n-muac" oninput="calcNutrition()"/>
+        </div>
+        <div class="field-row">
+          <div class="field-label">Edema?</div>
+          <div class="radio-row">
+            <div class="radio-opt" id="ne-y" onclick="setEdema(true)">Yes</div>
+            <div class="radio-opt sel" id="ne-n" onclick="setEdema(false)">No</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px;" id="nutr-result" style="display:none;">
+      <div class="section-label">Assessment Result</div>
+      <div id="nutr-result-content" style="display:none;">
+        <div class="result-row"><span class="result-key">Weight-for-Age (WAZ)</span><span class="result-val" id="waz-val">—</span></div>
+        <div class="result-row"><span class="result-key">Height-for-Age (HAZ)</span><span class="result-val" id="haz-val">—</span></div>
+        <div class="result-row"><span class="result-key">Weight-for-Height (WHZ)</span><span class="result-val" id="whz-val">—</span></div>
+        <div class="result-row"><span class="result-key">MUAC Status</span><span class="result-val" id="muac-val">—</span></div>
+        <div style="margin-top:14px;padding:14px;border-radius:var(--radius-md);" id="nutr-class-box">
+          <div style="font-size:18px;font-weight:700;" id="nutr-class">Normal</div>
+          <div style="font-size:12px;margin-top:4px;" id="nutr-action">Continue regular diet and immunization.</div>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="section-label">Recommended Foods</div>
+          <div id="food-reco" style="font-size:13px;color:var(--text-2);line-height:1.8;"></div>
+        </div>
+      </div>
+      <div id="nutr-empty" style="font-size:13px;color:var(--text-3);text-align:center;padding:12px;">
+        Fill age, weight, and height to see assessment
+      </div>
+    </div>
+
+    <button class="btn btn-primary" style="margin-top:14px;" onclick="saveNutrition()">
+      💾 Save Assessment
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NEW PATIENT SCREEN
+══════════════════════════════════════════ -->
+<div class="screen" id="screen-newpatient">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="back-btn" onclick="showScreen('dashboard')">←</div>
+      <div>
+        <div class="page-title">New Patient</div>
+        <div class="page-subtitle">नया मरीज़ — Register & ABHA Link</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-area new-form">
+    <div class="card">
+      <div class="section-label">Basic Information</div>
+      <div class="field-row">
+        <div class="field-label">Full Name *</div>
+        <input class="field-input" placeholder="पूरा नाम" id="np-name"/>
+      </div>
+      <div class="field-row-split">
+        <div class="field-row">
+          <div class="field-label">Age *</div>
+          <input class="field-input" type="number" placeholder="24" id="np-age"/>
+        </div>
+        <div class="field-row">
+          <div class="field-label">Gender</div>
+          <div class="radio-row">
+            <div class="radio-opt" id="npg-f" onclick="setNPGender('F')">Female</div>
+            <div class="radio-opt sel" id="npg-m" onclick="setNPGender('M')">Male</div>
+          </div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Phone Number</div>
+        <input class="field-input" type="tel" placeholder="9XXXXXXXXX" id="np-phone"/>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Village / Mohalla</div>
+        <input class="field-input" placeholder="गाँव का नाम" id="np-village" value="Rampur"/>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px;">
+      <div class="section-label">ABHA ID (Optional)</div>
+      <div class="field-row">
+        <div class="field-label">ABHA Health ID</div>
+        <input class="field-input" placeholder="14-digit ABHA number" id="np-abha"/>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button class="btn btn-secondary" style="flex:1;padding:10px;" onclick="generateABHA()">
+          🔗 Auto-Generate ABHA
+        </button>
+        <button class="btn btn-secondary" style="flex:1;padding:10px;" onclick="scanABHA()">
+          📷 Scan QR
+        </button>
+      </div>
+      <div id="abha-status" style="margin-top:8px;font-size:11px;color:var(--text-3);text-align:center;"></div>
+    </div>
+
+    <div class="card" style="margin-top:10px;">
+      <div class="section-label">Pregnancy Status</div>
+      <div class="radio-row">
+        <div class="radio-opt" id="preg-y" onclick="setPregnant(true)">🤱 Pregnant</div>
+        <div class="radio-opt sel" id="preg-n" onclick="setPregnant(false)">Not Pregnant</div>
+      </div>
+      <div id="preg-fields" style="display:none;margin-top:12px;">
+        <div class="field-row-split">
+          <div class="field-row">
+            <div class="field-label">LMP Date</div>
+            <input class="field-input" type="date" id="np-lmp"/>
+          </div>
+          <div class="field-row">
+            <div class="field-label">Trimester</div>
+            <select class="field-input" id="np-trim" style="cursor:pointer;">
+              <option>1st (1-12 weeks)</option>
+              <option selected>2nd (13-26 weeks)</option>
+              <option>3rd (27-40 weeks)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" style="margin-top:14px;" onclick="registerPatient()">
+      ✅ Register Patient
+    </button>
+    <button class="btn btn-secondary" style="margin-top:10px;" onclick="showScreen('dashboard')">
+      Cancel
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PHC DASHBOARD SCREEN
+══════════════════════════════════════════ -->
+<div class="screen" id="screen-phc">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="back-btn" onclick="showScreen('dashboard')">←</div>
+      <div>
+        <div class="page-title">PHC Dashboard</div>
+        <div class="page-subtitle">Guna District Health Analytics</div>
+      </div>
+    </div>
+    <div style="font-size:10px;color:var(--teal);background:rgba(0,200,150,0.08);
+      border:1px solid var(--border-hi);padding:4px 10px;border-radius:20px;">
+      SUPERVISOR VIEW
+    </div>
+  </div>
+  <div class="scroll-area">
+    <!-- Stat Grid -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+      <div class="card-sm" style="text-align:center;">
+        <div style="font-size:28px;font-weight:700;color:var(--teal);">87</div>
+        <div style="font-size:11px;color:var(--text-2);">Total Patients</div>
+      </div>
+      <div class="card-sm" style="text-align:center;">
+        <div style="font-size:28px;font-weight:700;color:var(--blue);">23</div>
+        <div style="font-size:11px;color:var(--text-2);">Pregnant Women</div>
+      </div>
+      <div class="card-sm" style="text-align:center;">
+        <div style="font-size:28px;font-weight:700;color:var(--amber);">57%</div>
+        <div style="font-size:11px;color:var(--text-2);">Anemia Prevalence</div>
+      </div>
+      <div class="card-sm" style="text-align:center;">
+        <div style="font-size:28px;font-weight:700;color:var(--red);">8</div>
+        <div style="font-size:11px;color:var(--text-2);">Referrals This Week</div>
+      </div>
+    </div>
+
+    <!-- Village Heatmap (text-based) -->
+    <div class="card">
+      <div class="sec-title" style="margin-bottom:12px;">Village Health Map</div>
+      <div id="village-bars"></div>
+    </div>
+
+    <!-- Trending conditions -->
+    <div class="card" style="margin-top:10px;">
+      <div class="sec-title" style="margin-bottom:12px;">⚠ Outbreak Alert</div>
+      <div class="alert-card emergency" style="margin-bottom:0;">
+        <div class="alert-dot ad-red"></div>
+        <div>
+          <div class="alert-msg"><strong>Preeclampsia Cluster:</strong> 3 cases in Rampur in 7 days. Dispatch ANM nurse for village visit.</div>
+          <div class="alert-time">Predictive alert — AI confidence: 89%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px;">
+      <div class="sec-title" style="margin-bottom:12px;">Top Conditions This Month</div>
+      <div id="condition-bars"></div>
+    </div>
+
+    <div style="margin-top:14px;">
+      <button class="btn btn-primary">📄 Generate Monthly Report PDF</button>
+    </div>
+  </div>
+  <nav class="bottomnav">
+    <button class="nav-item" onclick="showScreen('dashboard')"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+    <button class="nav-item" onclick="showScreen('patients')"><span class="nav-icon">👥</span><span class="nav-label">Patients</span></button>
+    <div class="nav-center"><div class="nav-center-btn" onclick="showScreen('vaani')">🎤</div></div>
+    <button class="nav-item" onclick="showScreen('naina')"><span class="nav-icon">📷</span><span class="nav-label">Scan</span></button>
+    <button class="nav-item active" onclick="showScreen('phc')"><span class="nav-icon">📊</span><span class="nav-label">Reports</span></button>
+  </nav>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" style="display:none;"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
